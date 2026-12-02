@@ -16,6 +16,7 @@
      ookini_form_invalid       送信したが入力に不備があった
      ookini_form_done          受付まで届いた（台帳の受付タブに1行入った）
      ookini_form_fail          通信などで送れなかった
+     ookini_mail_b<回>         告知メールのリンク（?b=<回>）からLPを開いた（2026-12-02〜）。page_location にも ?b= だけ残す
 
    個人情報を送らない: ?k=（友達招待コード）は page_location / page_referrer から外す。入力内容は送らない。
    iframe の中なので Cookie は SameSite=None;Secure。Safari などは iframe の中の Cookie を拒むので、人数は多めに出る（回数は正しい）。 */
@@ -28,7 +29,12 @@
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.appendChild(s);
 
-  function strip(u) { return (u || '').split('?')[0].split('#')[0]; }
+  // ?b=（告知メールの回。個人は特定しない）だけ残し、?k= などほかのパラメータは消す
+  function strip(u) {
+    var s = (u || '').split('#')[0], p = s.split('?');
+    var keep = (p[1] || '').split('&').filter(function (x) { return /^b=[a-z0-9_]{1,20}$/i.test(x); });
+    return p[0] + (keep.length ? '?' + keep.join('&') : '');
+  }
   gtag('js', new Date());
   gtag('config', ID, {
     page_location: strip(location.href),
@@ -43,6 +49,10 @@
     gtag('event', name, { transport_type: 'beacon' });
   }
   window.ookiniTrack = track;
+
+  // 告知メールから来た表示（2026-12-02 追加）：ookini_mail_b<回>。イベント名だけで回ごとに数えられる
+  var mb = /[?&]b=([a-z0-9_]{1,20})(?:&|$)/i.exec(location.search);
+  if (mb) track('ookini_mail_b' + mb[1], true);
 
   function ready(fn) {
     if (document.readyState !== 'loading') fn();
