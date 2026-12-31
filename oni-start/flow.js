@@ -27,10 +27,12 @@ window.oni=(()=>{
   const save=async()=>{
     const s=get();
     if(!s.k)return;
-    const x={a:'save',k:s.k,goal:s.goalN,ans:s.ans,agreeFine:s.fine===true};
-    if(s.ans[3])x.face=s.face;
-    if(s.ans[4])x.trip=s.trip;
-    if(s.ans[5])x.letter=s.letter;
+    const w=s.week,x={a:w?'weekSave':'save',k:s.k,goal:s.goalN,ans:s.ans,agreeFine:s.fine===true};
+    // 週明けの選び直しでは、足した分と直した分だけを送る
+    if(w){x.g=w.goal;x.d=w.did;x.auto=s.auto===true}
+    if(s.ans[3]&&(!w||s.face))x.face=s.face;
+    if(s.ans[4]&&(!w||s.trip))x.trip=s.trip;
+    if(s.ans[5]&&(!w||s.letter))x.letter=s.letter;
     const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
     try{
       const r=await fetch(API,{method:'POST',body:JSON.stringify(x),signal:c.signal}),j=await r.json();

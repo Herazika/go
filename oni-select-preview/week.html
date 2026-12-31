@@ -19,7 +19,7 @@ h1{margin:0;font-weight:900;font-size:min(8.6vw,38px);line-height:1.3;letter-spa
 .d{margin:0;font-weight:900;font-size:17px;line-height:1.4}.v{margin:4px 0 0;font:400 min(27vw,122px)/1.1 "Yusei Magic",sans-serif;white-space:nowrap;letter-spacing:-.05em;color:var(--red);transform-origin:20% 60%;animation:slam .36s .35s cubic-bezier(.2,.8,.3,1) both}.ng .v{color:#fff}.v.s{font-size:min(19vw,86px)}
 @keyframes slam{0%{transform:scale(2.6) rotate(-9deg);opacity:0}70%{transform:scale(.95) rotate(1deg);opacity:1}100%{transform:none}}
 .sc{margin:14px 0 0;font-weight:900;font-size:20px;line-height:1.3;white-space:nowrap}.sc b{font:400 2.5em/1 "Yusei Magic",sans-serif;margin:0 .04em 0 .12em}.sc span+span{margin-left:1em}
-.ty{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 26px}.ty i{width:30px;height:30px;border:3px solid currentColor;border-radius:50%;opacity:.4}.ty i.f{opacity:1;background:currentColor;animation:pp .2s calc(var(--i)*45ms + .75s) both}@keyframes pp{from{transform:scale(0)}}
+.ty{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 26px}.ty i{width:var(--z,30px);height:var(--z,30px);border:3px solid currentColor;border-radius:50%;opacity:.4}.ty i.f{opacity:1;background:currentColor;animation:pp .2s calc(var(--i)*45ms + .75s) both}@keyframes pp{from{transform:scale(0)}}
 .ev{margin:0 0 28px;padding:0;list-style:none;color:var(--ink)}.ev li{background:#fff;border:3px solid var(--ink);margin-top:-3px;padding:13px 16px;font-weight:900;font-size:19px;line-height:1.4;animation:dp .34s calc(var(--i)*.1s + 1.2s) both}.ev li:nth-child(odd){rotate:-.7deg}.ev li:nth-child(even){rotate:.6deg}.ev small{display:block;font-weight:700;font-size:15px;line-height:1.55}
 .ev li.k{background:var(--ink);color:#fff}@keyframes dp{from{opacity:0;transform:translateY(-46px) rotate(-6deg)}}
 /* 目標 */
@@ -31,38 +31,58 @@ h1{margin:0;font-weight:900;font-size:min(8.6vw,38px);line-height:1.3;letter-spa
 .ls i{font:400 32px/1 "Yusei Magic",sans-serif;color:var(--red)}.ls em{font-style:normal;font-size:14px;border:2.5px solid;border-radius:99px;padding:4px 11px;line-height:1.3;white-space:nowrap}.ls [aria-pressed=true],.ls div{background:var(--ye)}.ls [aria-pressed=true] em{background:var(--red);border-color:var(--red);color:#fff}.ls [aria-pressed=false]{color:#666}.ls [aria-pressed=false] i{color:#999}
 .ls .lk{background:var(--ink);color:#fff}.ls .lk i{color:#fff}.ls .lk small{display:block;font-weight:700;font-size:14px;line-height:1.5}
 .ev li,.ls span,.fi p,.sub{word-break:auto-phrase}.sub{margin:10px 0 0;font-weight:700;line-height:1.6}
+#er{position:fixed;left:16px;right:16px;bottom:112px;z-index:9;margin:0 auto;max-width:428px;background:var(--ink);color:#fff;font-weight:700;padding:13px 16px;line-height:1.5}#er:empty{display:none}.big:disabled{opacity:.6}
 /* おわり */
 #s3{background:var(--ye)}.fi{margin:auto 0}.fi b{display:block;font:400 min(24vw,108px)/1.15 "Yusei Magic",sans-serif;color:var(--red);white-space:nowrap;transform-origin:0 50%}.on .fi b{animation:slam .36s .4s both}.fi p{font-weight:900;font-size:21px;line-height:1.6;margin:18px 0 0}
-@media(max-height:700px){.w{padding-top:18px}.big{padding:19px}.pm button{width:58px;height:58px}.ty i{width:24px;height:24px}.ty{margin:10px 0 18px}}
+@media(max-height:700px){.w{padding-top:18px}.big{padding:19px}.pm button{width:58px;height:58px}.ty i{width:var(--z,24px);height:var(--z,24px)}.ty{margin:10px 0 18px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style></head><body>
 <section class="scr on" id="s0"><div class="w"><p class="d" id="d"></p><h1 class="v" id="v"></h1><p class="sc" id="sc"></p><div class="ty" id="ty" aria-hidden="true"></div><ul class="ev" id="ev"></ul><button class="big" id="b0"></button></div></section>
+<p id="er" role="alert" hidden></p>
 <section class="scr" id="s1" inert><div class="w"><h1>今週は、<br>どれだけ勉強する？</h1><div class="n"><b id="n" aria-live="polite"></b><p>コマ<br><span id="h"></span></p><div class="pm"><button id="dn" aria-label="減らす">−</button><button id="up" aria-label="増やす">＋</button></div></div><p class="lw" id="lw"></p><button class="big" id="b1">この目標にする</button></div></section>
 <section class="scr" id="s2" inert><div class="w"><h1 id="t2"></h1><p class="sub" id="u2"></p><ul class="ls" id="ls"></ul><button class="big r" id="b2"></button><button class="re" id="ch">罰を選び直す</button></div></section>
 <section class="scr" id="s3" inert><div class="w"><div class="fi"><h1>今週は、</h1><b id="f"></b><p id="fp"></p></div><button class="big" id="b3">Herazikaのホームへ</button></div></section>
-<script>{
+<script src="flow.js"></script><script>{
 const $=i=>document.getElementById(i),N=['友人にバレる','5,000円とられる','相棒まで損する','顔写真が晒される','旅行がキャンセルされる','実家に手紙が届く'];
-// goal=目標 did=実施 sel=先週の罰 lock=外せない罰 ev=[見出し,説明,黒くするか]
-const D={
-ren:{d:'12/31（木）〜1/3（日）',goal:6,did:4,v:'練習終了。',s:1,sel:[0,1,2,3],lock:[],ev:[['先週は練習なので、罰はありません。',''],['今日から、本番です。','1/10（日）までに目標に届かないと、罰が始まります。',1]]},
-ok:{d:'1/4（月）〜1/10（日）',goal:12,did:13,v:'達成！',sel:[0,1,2,3],lock:[],ev:[['罰は、ありません。',''],['友人のLINEに「達成」と届きます。',''],['相棒も達成。500円引き。','次の月額から引きます。']]},
-ng:{d:'1/4（月）〜1/10（日）',goal:12,did:9,v:'サボった。',s:1,sel:[0,1,2,3],lock:[3],ev:[['友人に、バレます。','この結果が、友人のLINEに届きます。'],['5,000円、とられます。','次の月額と一緒に引き落とされます。'],['相棒まで、損します。','2人とも、500円引きはなしです。'],['顔写真は、あと1週。','今週もサボると、晒されます。',1]]},
-ng2:{d:'1/11（月）〜1/17（日）',goal:12,did:5,v:'またサボった。',s:1,sel:[0,1,2,3],lock:[],ev:[['顔写真が、晒されます。','2週連続でサボったので、鬼Herazikaのホームページに1か月掲載されます。',1],['友人に、バレます。','この結果が、友人のLINEに届きます。'],['5,000円、とられます。','次の月額と一緒に引き落とされます。'],['相棒まで、損します。','2人とも、500円引きはなしです。']]}};
-D.tue={...D.ng,tue:1};
-const c=D[new URLSearchParams(location.search).get('s')]||D.ng,ok=c.did>=c.goal;let g=c.goal,sel=new Set(c.sel),ed=false;
+// 本物は Herazika の結果画面から #w=…（受付が返した中身）つきで開く。合言葉はURLからすぐ消す。?s= だけなら見本
+const m=location.hash.match(/^#w=([\w-]+)$/),HOME='https://app.herazika.com/herazika/dashboard';
+if(m){try{const j=JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));sessionStorage.removeItem('oniFlow');sessionStorage.removeItem('oniTest');oni.set({k:j.k,week:j})}catch(e){}history.replaceState(null,'',location.pathname)}
+const day=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.getUTCMonth()+1+'/'+d.getUTCDate()+'（'+'日月火水木金土'[d.getUTCDay()]+'）'};
+const T4=[true,true,true,true,false,false],D={
+ren:{monday:'2027-01-04',counted:false,goal:6,did:4,ans:T4,lock:[],hit:[],open:true},
+ok:{monday:'2027-01-11',counted:true,goal:12,did:13,ans:T4,lock:[],hit:[],open:true},
+ng:{monday:'2027-01-11',counted:true,goal:12,did:9,ans:T4,lock:[3],hit:[],open:true},
+ng2:{monday:'2027-01-18',counted:true,goal:12,did:5,ans:T4,lock:[],hit:[3],open:true}};
+D.tue={...D.ng,open:false};
+const real=!new URLSearchParams(location.search).get('s')&&oni.real()&&!!oni.get().week,c=real?oni.get().week:D[new URLSearchParams(location.search).get('s')]||D.ng;
+c.goal=Math.max(1,Number(c.goal)||1);c.did=Number(c.did)||0;
+const ok=c.did>=c.goal,sab=c.counted&&!ok,ev=[],W=['顔写真','旅行','実家の手紙'];
+if(!c.counted)ev.push(['先週は練習なので、罰はありません。'],['今日から、本番です。',day(c.monday,6)+'までに目標に届かないと、罰が始まります。',1]);
+else if(ok){ev.push(['罰は、ありません。']);if(c.ans[0])ev.push(['友人のLINEに「達成」と届きます。']);if(c.ans[2])ev.push(['相棒も達成していたら、500円引き。','次の月額から引きます。'])}
+else{c.hit.forEach(i=>ev.push([['顔写真が、晒されます。','2週連続でサボったので、鬼Herazikaのホームページに1か月掲載されます。',1],['旅行が、キャンセルされます。','2週連続でサボったので、ホテルに電話してキャンセルします。',1],['実家に、手紙が届きます。','2週連続でサボったので、2週分の結果を実家に送ります。',1]][i-3]));
+if(c.ans[0])ev.push(['友人に、バレます。','この結果が、友人のLINEに届きます。']);if(c.ans[1])ev.push(['5,000円、とられます。','次の月額と一緒に引き落とされます。']);if(c.ans[2])ev.push(['相棒まで、損します。','2人とも、500円引きはなしです。']);
+c.lock.forEach(i=>ev.push([W[i-3]+'は、あと1週。','今週もサボると、'+['晒されます。','キャンセルされます。','実家に届きます。'][i-3],1]));if(!ev.length)ev.push(['罰は、選んでいません。'])}
+let g=c.goal,sel=new Set([0,1,2,3,4,5].filter(i=>c.ans[i])),ed=false;
 const hm=k=>{const m=k*25,h=Math.floor(m/60);return(h?h+'時間':'')+(m%60?m%60+'分':'')},go=i=>[0,1,2,3].forEach(k=>{const e=$('s'+k);e.classList.toggle('on',k===i);e.inert=k!==i;if(k===i)e.scrollTop=0});
-$('s0').className='scr on'+(ok||c===D.ren?'':' ng');$('d').textContent='先週の結果　'+c.d;$('v').textContent=c.v;if(c.s)$('v').classList.add('s');if(c.v.length>6)$('v').style.fontSize='min(14.4vw,66px)';
+const v=!c.counted?'練習終了。':ok?'達成！':c.hit.length?'またサボった。':'サボった。';
+$('s0').className='scr on'+(sab?' ng':'');$('d').textContent='先週の結果　'+day(c.monday,-7)+'〜'+day(c.monday,-1);$('v').textContent=v;if(v!=='達成！')$('v').classList.add('s');if(v.length>6)$('v').style.fontSize='min(14.4vw,66px)';
 $('sc').innerHTML='<span>目標<b>'+c.goal+'</b>コマ</span><span>結果<b>'+c.did+'</b>コマ</span>';
-$('ty').innerHTML=Array.from({length:Math.max(c.goal,c.did)},(_,i)=>'<i'+(i<c.did?' class="f"':'')+' style="--i:'+i+'"></i>').join('');
-$('ev').innerHTML=c.ev.map((e,i)=>'<li style="--i:'+i+'"'+(e[2]?' class="k"':'')+'>'+e[0]+(e[1]?'<small>'+e[1]+'</small>':'')+'</li>').join('');
-$('b0').textContent=c.tue?'次へ':'今週の目標を決める';$('b0').onclick=()=>{if(c.tue)fin();else go(1)};
-const dg=p=>{$('n').textContent=g;$('h').textContent='＝'+hm(g);$('dn').disabled=g<=1;$('up').disabled=g>=84;$('lw').textContent=g===c.goal?'先週と同じ目標です。':'先週の目標は、'+c.goal+'コマ。';if(p){$('n').classList.remove('p');void $('n').offsetWidth;$('n').classList.add('p')}};
-$('dn').onclick=()=>{g--;dg(1)};$('up').onclick=()=>{g++;dg(1)};$('b1').onclick=()=>{dl();go(2)};
+const n=Math.max(c.goal,c.did);if(n>40)$('ty').style.setProperty('--z','14px');$('ty').innerHTML=Array.from({length:Math.min(n,120)},(_,i)=>'<i'+(i<c.did?' class="f"':'')+' style="--i:'+(i*12/Math.max(n,12))+'"></i>').join('');
+$('ev').innerHTML=ev.map((e,i)=>'<li style="--i:'+i+'"'+(e[2]?' class="k"':'')+'>'+e[0]+(e[1]?'<small>'+e[1]+'</small>':'')+'</li>').join('');
+const any=sel.size>0,send=async(b,o)=>{const t=b.textContent;$('er').textContent='';if(real){b.disabled=true;b.textContent='保存しています…';try{oni.set(o);await oni.save()}catch(e){b.disabled=false;b.textContent=t;$('er').textContent=e&&e.message==='bad:lock'?'先週サボったので、外せない罰があります。':'保存できませんでした。電波のよい場所で、もう一度押してください。';$('er').hidden=false;return false}}return true};
+$('b0').textContent=c.open?'今週の目標を決める':'先週と同じ目標と罰で続ける';$('b0').onclick=async()=>{if(c.open)go(1);else if(await send($('b0'),{auto:true,goalN:g,ans:c.ans,saved:false}))fin()};
+const dg=p=>{$('n').textContent=g;$('h').textContent='＝'+hm(g);$('dn').disabled=g<=1;$('up').disabled=g>=200;$('lw').textContent=g===c.goal?'先週と同じ目標です。':'先週の目標は、'+c.goal+'コマ。';if(p){$('n').classList.remove('p');void $('n').offsetWidth;$('n').classList.add('p')}};
+$('dn').onclick=()=>{g--;dg(1)};$('up').onclick=()=>{g++;dg(1)};$('b1').onclick=()=>{ed=!any;dl();go(2)};
 const dl=()=>{$('t2').innerHTML=ed?'今週の罰を、<br>選んでください。':'今週の罰は、<br>先週と同じ？';$('u2').textContent=ed?'押すと、つけたり外したりできます。':'';
 $('ls').innerHTML=N.map((x,i)=>{const l=c.lock.includes(i),y=sel.has(i);if(l)return'<li><div class="lk"><i>'+(i+1)+'</i><span>'+x+'<small>先週サボったので、今週は外せません。</small></span></div></li>';if(!ed)return y?'<li><div><i>'+(i+1)+'</i><span>'+x+'</span></div></li>':'';return'<li><button data-i="'+i+'" aria-pressed="'+y+'"><i>'+(i+1)+'</i><span>'+x+'</span><em>'+(y?'選んだ':'いらない')+'</em></button></li>'}).join('');
 $('b2').textContent=ed?(sel.size?'この'+sel.size+'つにする':'罰なしにする'):'先週と同じ罰でいく';$('ch').style.display=ed?'none':''};
 $('ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);dl();$('ls').querySelector('[data-i="'+i+'"]').focus({preventScroll:true})};
 $('ch').onclick=()=>{ed=true;dl()};
-const fin=()=>{$('f').textContent=g+'コマ。';const r=sel.size?'罰は、'+sel.size+'つ。':'罰は、なし。';$('fp').innerHTML=c.tue?r+'<br>月曜に変えなかったので、先週と同じ目標と罰が続きます。':r+'<br>次に変えられるのは、来週の月曜です。';go(3)};
-$('b2').onclick=fin;$('b3').onclick=()=>{location.href='week_list.html'};dg();
+const fin=()=>{$('f').textContent=g+'コマ。';const r=sel.size?'罰は、'+sel.size+'つ。':'罰は、なし。';$('fp').innerHTML=c.open?r+'<br>次に変えられるのは、来週の月曜です。':r+'<br>月曜に変えなかったので、先週と同じ目標と罰が続きます。';go(3)};
+// 足した罰に入力や同意が要るときだけ、その画面へ進む。要らなければここで保存する
+$('b2').onclick=async()=>{const ans=[0,1,2,3,4,5].map(i=>sel.has(i)),neu=ans.map((x,i)=>x&&!c.ans[i]),done={};[1,2,3,4,5].forEach(i=>{if(ans[i]&&!neu[i])done[i]=''});
+const o={goalN:g,goal:hm(g),ans,done,neu,auto:false,saved:false,fine:false,face:null,trip:null,letter:null};
+if(real&&neu.some(x=>x)){oni.set(o);if([1,2,3,4,5].some(i=>neu[i]))oni.next();else location.href='confirm.html';return}
+if(await send($('b2'),o))fin()};
+$('b3').onclick=()=>{location.href=real?HOME:'week_list.html'};dg();
 }</script></body></html>
