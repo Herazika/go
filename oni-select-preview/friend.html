@@ -27,6 +27,12 @@ h1{margin:0;font-weight:900;font-size:min(9.4vw,42px);line-height:1.3;letter-spa
 .who{margin:0 -22px;background:var(--ye);padding:20px 22px 18px;position:relative;overflow:hidden}.who p{margin:0 0 4px;font-weight:900;font-size:17px}.list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px}.list li{display:grid;grid-template-columns:1.6em 1fr}.list li:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);margin-top:.5em}
 main{padding-top:0!important}.done{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}.done svg{width:min(56vw,230px);margin:0 auto 18px;overflow:visible;fill:none;stroke:var(--red);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}.done path{stroke-dasharray:1;animation:dr .7s both}@keyframes dr{from{stroke-dashoffset:1}}.done path:nth-child(2){animation-delay:.4s}.done path:nth-child(3){animation-delay:.7s}
 @media(max-height:800px){.who{margin:0 -20px;padding:12px 20px}.list{margin-top:8px;font-size:13.500px;gap:3px}}
+#p{position:fixed;inset:0;z-index:5;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px 26px;gap:16px;overflow:auto}#p[hidden],#p [hidden]{display:none}
+#p h1{font-size:min(6.6vw,30px);text-align:center;margin:0}#p h1 small{display:block;font-size:15px;font-weight:700;letter-spacing:0;margin-top:4px;opacity:.8}
+.scr{position:relative;flex:none;width:min(100%,400px,calc((100svh - 260px)*.75));aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#222}.scr canvas{width:100%;height:100%;display:block}
+.scr em{position:absolute;left:12px;bottom:12px;background:var(--ye);color:var(--ink);font:900 13px/1 inherit;font-style:normal;padding:7px 10px;border-radius:99px}.scr b{position:absolute;right:12px;bottom:12px;background:#000a;font:700 13px/1 sans-serif;padding:7px 9px;border-radius:6px;font-variant-numeric:tabular-nums}
+.ln{flex:none;width:min(100%,400px);height:8px;border-radius:9px;background:#fff3;overflow:hidden}.ln i{display:block;height:100%;width:0;background:var(--red)}
+.bt{width:min(100%,400px);display:grid;gap:4px;visibility:hidden}.bt.on{visibility:visible}#p .big{background:#fff;color:var(--ink)}#p .sub2{margin-top:6px;color:#fff}
 @media(max-height:800px){main{padding:14px 20px}h1{font-size:min(7.4vw,29px);line-height:1.22}.sub{font-size:14px;margin-top:4px}.chat{margin:10px -20px;padding:10px 16px;gap:8px;min-height:150px}.msg>div{padding:9px 13px;font-size:14px}.res b{font-size:26px}.big{padding:18px}.note{margin-top:7px;font-size:12px}.sub2{margin-top:5px;padding:5px}.vid{width:140px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style></head><body>
@@ -35,7 +41,7 @@ main{padding-top:0!important}.done{flex:1;display:flex;flex-direction:column;jus
 <ul class="list" style="margin-top:0"><li>週に1回、勉強の目標を守れたかが届きます。</li><li>週に3本ほど、ぼかし入りの映像（25秒）も届きます。</li><li>お金はかかりません。やることは、見るだけ。</li></ul>
 <div style="margin-top:16px"><button class="big l" id="yes">見張り役を引き受ける</button><p class="note">鬼HerazikaのLINEが友だちに追加され、あなたのLINEの名前が<span class="nm">佐藤</span>さんに伝わります。やめたいときは、ブロックするだけです。</p></div></section>
 <section class="v" id="s2" hidden><div class="done"><svg viewBox="0 0 80 60"><path pathLength="1" d="M4 30C20 6 60 6 76 30 60 54 20 54 4 30"/><path pathLength="1" d="M40 17c17 0 17 26 0 26s-17-26 0-26"/><path pathLength="1" d="M40 25c7 0 7 10 0 10s-7-10 0-10M14 14l-4-6M30 7l-2-6M50 7l2-6M66 14l4-6"/></svg><h1>今日からあなたは、<br><b>見張り役</b>です。</h1><p class="sub"><span class="nm">佐藤</span>さんには、もう伝えました。<br>結果が届いたら、ひとこと送ってあげてください。</p></div><button class="big" id="cl">LINEに戻る</button></section></main><b class="stmp" aria-hidden="true">任命</b>
-<script>// LINEにつなぐ共通部分。ふつうに開くと本物、?mihon を付けたとき（と手元のファイル）だけ見本
+<section id="p" hidden><h1 id="ph">準備しています…</h1><div class="scr" id="sc" hidden><canvas id="cv" width="360" height="480"></canvas><em>ぼかし入り</em><b id="tm">0:00</b></div><div class="ln" id="lw" hidden><i id="ln"></i></div><div class="bt" id="bt"><button class="big" id="re">もう一度見る</button><button class="sub2" id="bk">LINEに戻る</button></div></section><script>// LINEにつなぐ共通部分。ふつうに開くと本物、?mihon を付けたとき（と手元のファイル）だけ見本
 window.ONI=(()=>{
 const API='https://script.google.com/macros/s/AKfycbzxdFj7UMeI97lZUJV2oavvA5e7TilytPWLfSNsg9ekpyERkxFbX4X8EP_JQf0NvcEx/exec',L=location,q=new URLSearchParams(L.search),st=q.get('liff.state')||'';
 const real=!q.has('mihon')&&/^https?:/.test(L.protocol);
@@ -46,12 +52,24 @@ if(j.error==='login'){if(!sessionStorage.oniRe){sessionStorage.oniRe=1;if(liff.i
 if(j.error)throw Error(j.error);delete sessionStorage.oniRe;return j};
 const code=()=>new URLSearchParams(L.search).get('c')||new URLSearchParams(st.replace(/^[^?]*\?/,'')).get('c')||'';
 const key=()=>new URLSearchParams(L.search).get('k')||new URLSearchParams(st.replace(/^[^?]*\?/,'')).get('k')||'';
+const vid=()=>q.get('v')||new URLSearchParams(st.replace(/^[^?]*\?/,'')).get('v')||'';
 const names=n=>document.querySelectorAll('.nm').forEach(e=>e.textContent=n);
 const say=t=>{let e=document.getElementById('err');if(!e){e=document.createElement('p');e.id='err';e.setAttribute('role','alert');e.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:8;margin:0 auto;max-width:428px;background:#0b0b0b;color:#fff;padding:14px 18px;border-radius:14px;font-size:15px';document.body.append(e)}e.textContent=t;e.hidden=!t};
 const why=e=>'（'+String(e&&(e.code||e.message)||e).slice(0,60)+'）';
-return{real,load,call,code,key,names,say,why}})();
-</script><script>{const $=i=>document.getElementById(i),end=(h,p)=>{$('s2').querySelector('h1').innerHTML=h;$('s2').querySelector('.sub').textContent=p};const done=()=>{document.body.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>{$('s1').hidden=true;$('s2').hidden=false;$('s2').classList.add('on')},820)};
+return{real,load,call,code,key,vid,names,say,why}})();
+</script><script>const video=async v=>{const $=i=>document.getElementById(i),h=(a,b)=>{const s=document.createElement('small');s.textContent=b||'';$('ph').replaceChildren(a,s)};$('p').hidden=false;
+$('bk').onclick=()=>liff.isInClient()?liff.closeWindow():($('bk').textContent='この画面は閉じて大丈夫です');
+const end=(a,b)=>{h(a,b);$('re').hidden=true;$('bt').classList.add('on')};
+try{await ONI.load();await liff.init({liffId:'2013503415-jZYGVGHB'});if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
+const r=await ONI.call('eizoMiru',{v}),F=[];
+for(const p of r.parts){const I=new Image();I.src='data:image/jpeg;base64,'+p.d;await I.decode();for(let i=0;i<p.n;i++)F.push([I,i])}
+const m=r.at.match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/).map(Number),w='日月火水木金土'[new Date(m[1],m[2]-1,m[3]).getDay()],H=m[4],z=H<4?'深夜':H<11?'朝':H<17?'昼':'夜';
+h(r.name+'さんの、勉強中。',m[2]+'/'+m[3]+'（'+w+'）'+z+(H>12?H-12:H)+':'+String(m[5]).padStart(2,'0')+'の回');$('sc').hidden=$('lw').hidden=false;
+const X=$('cv').getContext('2d');let id=0;const play=()=>{cancelAnimationFrame(id);$('bt').classList.remove('on');const t0=performance.now();let last=-1;const f=t=>{const e=Math.min(25,Math.max(0,(t-t0)/1000)),n=Math.min(F.length-1,Math.floor(e/25*F.length));if(n!==last){const[I,i]=F[n],w=I.naturalWidth/6,g=I.naturalHeight/5;X.drawImage(I,(i%6)*w,Math.floor(i/6)*g,w,g,0,0,360,480);last=n}$('ln').style.width=e*4+'%';$('tm').textContent='0:'+String(Math.floor(e)).padStart(2,'0');if(e<25)id=requestAnimationFrame(f);else $('bt').classList.add('on')};id=requestAnimationFrame(f)};$('re').onclick=play;play();
+}catch(e){if(e.message==='login')return;if(e.message==='old')end('この映像は、もう消えました。','見られるのは、届いてから7日間だけです。');else if(e.message==='video')end('この映像は、見られません。','見張り役の本人だけが見られます。');else{end('映像を開けませんでした。','もう一度ためしてください。'+ONI.why(e));$('re').hidden=false;$('re').textContent='もう一度読み込む';$('re').onclick=()=>location.reload()}}};
+{const $=i=>document.getElementById(i),end=(h,p)=>{$('s2').querySelector('h1').innerHTML=h;$('s2').querySelector('.sub').textContent=p};const done=()=>{document.body.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>{$('s1').hidden=true;$('s2').hidden=false;$('s2').classList.add('on')},820)};
 if(!ONI.real){$('yes').onclick=done;$('cl').onclick=()=>{$('cl').textContent='本番では、LINEの画面に戻ります'}}
+else if(ONI.vid())video(ONI.vid());
 else(async()=>{const y=$('yes'),busy=t=>{y.disabled=!!t;y.textContent=t||'見張り役を引き受ける'},show=()=>{$('s1').hidden=true;$('s2').hidden=false;$('s2').classList.add('on')};busy('準備しています…');
 $('cl').onclick=()=>liff.isInClient()?liff.closeWindow():($('cl').textContent='この画面は閉じて大丈夫です');
 const stop=(h,p)=>{end(h,p);show()};
