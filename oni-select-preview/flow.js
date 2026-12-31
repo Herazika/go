@@ -9,7 +9,7 @@ window.oni=(()=>{
   // 最初の画面で呼ぶ。合言葉を受け取ってURLから消し、前の入力も消す
   const begin=()=>{
     const m=location.hash.match(/^#k=([0-9a-f]{32})$/);
-    if(m){sessionStorage.removeItem(K);set({k:m[1]});history.replaceState(null,'',location.pathname+location.search)}
+    if(m){sessionStorage.removeItem(K);sessionStorage.removeItem('oniTest');set({k:m[1]});history.replaceState(null,'',location.pathname+location.search)}
   };
   // 本物のときだけ、罰ごとの入力を覚える
   const keep=(name,v)=>!real()||set({[name]:v});
@@ -38,5 +38,7 @@ window.oni=(()=>{
     }finally{clearTimeout(t)}
     set({face:null,trip:null,letter:null,saved:true});
   };
+  // 社内テスト（test.html から始めたとき）の帯とボタン
+  try{if(sessionStorage.oniTest&&!real()&&!/^#k=/.test(location.hash))document.head.append(Object.assign(document.createElement('script'),{src:'test.js'}))}catch(e){}
   return{get,set,next,P,real,begin,keep,save};
 })();
