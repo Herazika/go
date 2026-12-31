@@ -45,8 +45,8 @@ window.ONI=(()=>{
 const API='https://script.google.com/macros/s/AKfycbzxdFj7UMeI97lZUJV2oavvA5e7TilytPWLfSNsg9ekpyERkxFbX4X8EP_JQf0NvcEx/exec',L=location,q=new URLSearchParams(L.search),st=q.get('liff.state')||'';
 const real=!q.has('mihon')&&/^https?:/.test(L.protocol);
 const load=()=>new Promise((ok,ng)=>{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onload=ok;s.onerror=ng;document.head.append(s)});
-const call=async(a,x)=>{const r=await fetch(API,{method:'POST',body:JSON.stringify({a,idToken:liff.getIDToken(),...x})});const j=await r.json();
-if(j.error==='login'){if(!sessionStorage.oniRe){sessionStorage.oniRe=1;liff.logout();liff.isInClient()?L.reload():liff.login({redirectUri:L.href})}throw Error('login')}
+const call=async(a,x)=>{const r=await fetch(API,{method:'POST',body:JSON.stringify({a,idToken:liff.getIDToken(),accessToken:liff.getAccessToken(),...x})});const j=await r.json();
+if(j.error==='login'){if(!sessionStorage.oniRe){sessionStorage.oniRe=1;if(liff.isInClient())L.reload();else{liff.logout();liff.login({redirectUri:L.href})}throw Error('login')}delete sessionStorage.oniRe;throw Error('本人確認 '+(j.why||''))}
 if(j.error)throw Error(j.error);delete sessionStorage.oniRe;return j};
 const code=()=>new URLSearchParams(L.search).get('c')||new URLSearchParams(st.replace(/^[^?]*\?/,'')).get('c')||'';
 const names=n=>document.querySelectorAll('.nm').forEach(e=>e.textContent=n);
