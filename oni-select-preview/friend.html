@@ -35,10 +35,10 @@ main{padding-top:0!important}.done{flex:1;display:flex;flex-direction:column;jus
 <ul class="list" style="margin-top:0"><li>週に1回、勉強の目標を守れたかが届きます。</li><li>週に3本ほど、ぼかし入りの映像（25秒）も届きます。</li><li>お金はかかりません。やることは、見るだけ。</li></ul>
 <div style="margin-top:16px"><button class="big l" id="yes">見張り役を引き受ける</button><p class="note">鬼HerazikaのLINEが友だちに追加され、あなたのLINEの名前が<span class="nm">佐藤</span>さんに伝わります。やめたいときは、ブロックするだけです。</p></div></section>
 <section class="v" id="s2" hidden><div class="done"><svg viewBox="0 0 80 60"><path pathLength="1" d="M4 30C20 6 60 6 76 30 60 54 20 54 4 30"/><path pathLength="1" d="M40 17c17 0 17 26 0 26s-17-26 0-26"/><path pathLength="1" d="M40 25c7 0 7 10 0 10s-7-10 0-10M14 14l-4-6M30 7l-2-6M50 7l2-6M66 14l4-6"/></svg><h1>今日からあなたは、<br><b>見張り役</b>です。</h1><p class="sub"><span class="nm">佐藤</span>さんには、もう伝えました。<br>結果が届いたら、ひとこと送ってあげてください。</p></div><button class="big" id="cl">LINEに戻る</button></section></main><b class="stmp" aria-hidden="true">任命</b>
-<script>// LINEにつなぐ共通部分。LINEから開いたとき（または ?line=1）だけ本物として動き、それ以外は見本のまま
+<script>// LINEにつなぐ共通部分。ふつうに開くと本物、?mihon を付けたとき（と手元のファイル）だけ見本
 window.ONI=(()=>{
 const API='https://script.google.com/macros/s/AKfycbzxdFj7UMeI97lZUJV2oavvA5e7TilytPWLfSNsg9ekpyERkxFbX4X8EP_JQf0NvcEx/exec',L=location,q=new URLSearchParams(L.search),st=q.get('liff.state')||'';
-const real=/\bLine\//i.test(navigator.userAgent)||q.has('line')||q.has('liff.state')||q.has('liff.referrer')||q.has('c')||(q.has('code')&&q.has('state'));
+const real=!q.has('mihon')&&/^https?:/.test(L.protocol);
 const load=()=>new Promise((ok,ng)=>{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onload=ok;s.onerror=ng;document.head.append(s)});
 const call=async(a,x)=>{const r=await fetch(API,{method:'POST',body:JSON.stringify({a,idToken:liff.getIDToken(),...x})});const j=await r.json();
 if(j.error==='login'){if(!sessionStorage.oniRe){sessionStorage.oniRe=1;liff.logout();liff.isInClient()?L.reload():liff.login({redirectUri:L.href})}throw Error('login')}
@@ -46,7 +46,8 @@ if(j.error)throw Error(j.error);delete sessionStorage.oniRe;return j};
 const code=()=>new URLSearchParams(L.search).get('c')||new URLSearchParams(st.replace(/^[^?]*\?/,'')).get('c')||'';
 const names=n=>document.querySelectorAll('.nm').forEach(e=>e.textContent=n);
 const say=t=>{let e=document.getElementById('err');if(!e){e=document.createElement('p');e.id='err';e.setAttribute('role','alert');e.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:8;margin:0 auto;max-width:428px;background:#0b0b0b;color:#fff;padding:14px 18px;border-radius:14px;font-size:15px';document.body.append(e)}e.textContent=t;e.hidden=!t};
-return{real,load,call,code,names,say}})();
+const why=e=>'（'+String(e&&(e.code||e.message)||e).slice(0,60)+'）';
+return{real,load,call,code,names,say,why}})();
 </script><script>{const $=i=>document.getElementById(i),end=(h,p)=>{$('s2').querySelector('h1').innerHTML=h;$('s2').querySelector('.sub').textContent=p};const done=()=>{document.body.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>{$('s1').hidden=true;$('s2').hidden=false;$('s2').classList.add('on')},820)};
 if(!ONI.real){$('yes').onclick=done;$('cl').onclick=()=>{$('cl').textContent='本番では、LINEの画面に戻ります'}}
 else(async()=>{const y=$('yes'),busy=t=>{y.disabled=!!t;y.textContent=t||'見張り役を引き受ける'},show=()=>{$('s1').hidden=true;$('s2').hidden=false;$('s2').classList.add('on')};busy('準備しています…');
@@ -62,4 +63,4 @@ const c=ONI.code();let s;try{s=await ONI.call('invite',{code:c})}catch(e){if(e.m
 ONI.names(s.name);const no=s=>s.self?(stop('これは、<br><b>友人用</b>の画面です。','自分の見張り役にはなれません。友人に開いてもらってください。'),1):s.full&&!s.done?(stop('見張り役は、<br>もう<b>3人</b>そろいました。','今回は引き受けなくて大丈夫です。'),1):0;
 if(no(s))return;if(s.done){await finish(s);return}busy('');
 y.onclick=async()=>{busy('送っています…');ONI.say('');try{const r=await ONI.call('accept',{code:c});if(!no(r))await finish(r)}catch(e){busy('');ONI.say('うまく送れませんでした。もう一度押してください。')}}
-}catch(e){if(e.message!=='login'){busy('');y.textContent='もう一度読み込む';y.onclick=()=>location.reload();ONI.say('LINEとつながりませんでした。')}}})();}</script></body></html>
+}catch(e){if(e.message!=='login'){busy('');y.textContent='もう一度読み込む';y.onclick=()=>location.reload();ONI.say('LINEとつながりませんでした。'+ONI.why(e))}}})();}</script></body></html>
