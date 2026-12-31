@@ -40,7 +40,7 @@ li:nth-child(odd){rotate:-.7deg}li:nth-child(even){rotate:.6deg}li small{grid-co
 </style></head><body>
 <main><section class="v on" id="s1"><h1 id="h"></h1><p class="goal"><span>今週の目標</span><b id="g"></b></p><ol id="l"></ol><p class="lk" id="lk" hidden></p><p class="er" id="er" role="alert"></p><button class="big push" id="ok">この罰で、決める</button><button class="big o" id="re">最初から罰を選び直す</button></section>
 <section class="v" id="s4" hidden><div class="fin"><b id="fb"></b><p id="fp"></p></div><button class="big" id="en"></button></section></main><b class="stmp" aria-hidden="true">決定</b><script src="flow.js"></script>
-<script>{const $=i=>document.getElementById(i),B=document.body,s=oni.get(),N=['友人にバレる','5,000円とられる','相棒まで損する','顔が公開される','旅行がキャンセルされる','実家に手紙が届く'],C=['r','y','w','k','r','y'],real=Array.isArray(s.ans),ans=real?s.ans:Array(6).fill(true),done=s.done||{},Y=[0,1,2,3,4,5].filter(i=>ans[i]);
+<script>{const $=i=>document.getElementById(i),B=document.body,s=oni.get(),N=['友人にバレる','5,000円とられる','相棒まで損する','顔写真が晒される','旅行がキャンセルされる','実家に手紙が届く'],C=['r','y','w','k','r','y'],real=Array.isArray(s.ans),ans=real?s.ans:Array(6).fill(true),done=s.done||{},Y=[0,1,2,3,4,5].filter(i=>ans[i]);
 if(oni.real()&&!real)location.replace('goal.html');
 const show=n=>{['s1','s4'].forEach(i=>{const e=$(i);e.hidden=i!==n;e.classList.toggle('on',i===n)});scrollTo(0,0)},el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
 $('h').innerHTML=Y.length?'あなたの罰は、<br><b>この'+Y.length+'つ。</b>':'罰は、<b>なし。</b>';$('g').textContent=s.goal||'2時間5分';
