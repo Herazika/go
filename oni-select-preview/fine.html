@@ -40,11 +40,10 @@ main{overflow-x:clip}h1 b{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style></head><body>
 <main><section class="v on" id="s1"><h1>1週サボるたび、<br><b>5,000円</b>とられる。</h1>
-<div class="mid"><div class="bill" aria-label="月に2週サボった場合の、次の支払いの例"><p><span>月額</span><span>5,000円</span></p><p class="x a"><span>サボった週</span><span>＋5,000円</span></p><p class="x b"><span>サボった週</span><span>＋5,000円</span></p><p class="t" id="t"><span>次の支払い</span><b id="n">5,000円</b></p></div>
-<p class="cap">罰金は、多くても<br><b>月20,000円</b>まで。</p></div>
+<div class="mid"><div class="bill" aria-label="月に2週サボった場合の、次の支払いの例"><p><span>月額</span><span>5,000円</span></p><p class="x a"><span>サボった週</span><span>＋5,000円</span></p><p class="x b"><span>サボった週</span><span>＋5,000円</span></p><p class="t" id="t"><span>次の支払い</span><b id="n">5,000円</b></p></div></div>
 <div class="ck"><label><input type="checkbox" id="c"><span>サボった週は5,000円、月に最大20,000円を、月額と一緒に支払うことに同意します。</span></label></div>
-<button class="big" id="ok" disabled>サボったら、とっていい</button></section>
-<section class="v" id="s2" hidden><h1>5,000円、<br><b>賭けました。</b></h1><div class="zero"><b>0<i>円</i></b><p>サボらなければ、罰金はゼロ。<br>とるときは、先にメールで知らせます。</p></div><button class="big" id="nx">次へ進む</button></section></main><b class="stmp" aria-hidden="true">覚悟</b><script src="flow.js"></script>
+<button class="big" id="ok" disabled>サボったら払ってやんよ</button></section>
+<section class="v" id="s2" hidden><h1>5,000円、<br><b>賭けました。</b></h1><div class="zero"><b>0<i>円</i></b><p>サボらなければ、罰金はゼロ。</p></div><button class="big" id="nx">次へ進む</button></section></main><b class="stmp" aria-hidden="true">覚悟</b><script src="flow.js"></script>
 <script>{const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,up=(v,t)=>setTimeout(()=>{$('n').textContent=v;$('t').classList.remove('k');void $('t').offsetWidth;$('t').classList.add('k')},calm?0:t);up('10,000円',1050);up('15,000円',1750);
 $('c').onchange=()=>$('ok').disabled=!$('c').checked;
 $('ok').onclick=()=>{$('ok').disabled=true;document.body.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>{$('s1').hidden=true;$('s2').hidden=false;$('s2').classList.add('on');scrollTo(0,0)},820)};
