@@ -52,5 +52,5 @@ $('op').disabled=true;say('カメラを準備しています…');try{st=await n
 catch(e){stop();say(e.name==='NotAllowedError'?'カメラが許可されていません。ブラウザの設定でカメラを許可してから、もう一度押してください。':e.name==='NotFoundError'?'カメラが見つかりません。スマホで開いてください。':'カメラを開けませんでした。ほかのアプリで使っていないか確かめてください。')}$('op').disabled=false};
 $('op').onclick=()=>st?use(vd,vd.videoWidth,vd.videoHeight):open();
 $('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{use(i,i.naturalWidth,i.naturalHeight);URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f);e.target.value=''};
-$('re').onclick=()=>{show('s1');open()};$('ok').onclick=()=>{B.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>show('s3'),820)};$('nx').onclick=()=>{oni.next(3,'2週連続の未達成で、1か月間掲載')||($('nx').textContent='続きは、目標の画面から通しで試せます')};
+$('re').onclick=()=>{show('s1');open()};$('ok').onclick=()=>{B.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>show('s3'),820)};$('nx').onclick=()=>{if(!oni.keep('face',$('im').src)){$('nx').textContent='写真を覚えられませんでした。撮り直してください';return}oni.next(3,'2週連続の未達成で、1か月間掲載')||($('nx').textContent='続きは、目標の画面から通しで試せます')};
 document.addEventListener('visibilitychange',()=>document.hidden&&stop());addEventListener('pagehide',stop)}</script></body></html>

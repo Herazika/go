@@ -44,10 +44,11 @@ const call=async(a,x)=>{const r=await fetch(API,{method:'POST',body:JSON.stringi
 if(j.error==='login'){if(!sessionStorage.oniRe){sessionStorage.oniRe=1;if(liff.isInClient())L.reload();else{liff.logout();liff.login({redirectUri:L.href})}throw Error('login')}delete sessionStorage.oniRe;throw Error('本人確認 '+(j.why||''))}
 if(j.error)throw Error(j.error);delete sessionStorage.oniRe;return j};
 const code=()=>new URLSearchParams(L.search).get('c')||new URLSearchParams(st.replace(/^[^?]*\?/,'')).get('c')||'';
+const key=()=>new URLSearchParams(L.search).get('k')||new URLSearchParams(st.replace(/^[^?]*\?/,'')).get('k')||'';
 const names=n=>document.querySelectorAll('.nm').forEach(e=>e.textContent=n);
 const say=t=>{let e=document.getElementById('err');if(!e){e=document.createElement('p');e.id='err';e.setAttribute('role','alert');e.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:8;margin:0 auto;max-width:428px;background:#0b0b0b;color:#fff;padding:14px 18px;border-radius:14px;font-size:15px';document.body.append(e)}e.textContent=t;e.hidden=!t};
 const why=e=>'（'+String(e&&(e.code||e.message)||e).slice(0,60)+'）';
-return{real,load,call,code,names,say,why}})();
+return{real,load,call,code,key,names,say,why}})();
 </script><script>{const $=i=>document.getElementById(i),end=(h,p)=>{$('s2').querySelector('h1').innerHTML=h;$('s2').querySelector('.sub').textContent=p};const done=()=>{document.body.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>{$('s1').hidden=true;$('s2').hidden=false;$('s2').classList.add('on')},820)};
 if(!ONI.real){$('yes').onclick=done;$('cl').onclick=()=>{$('cl').textContent='本番では、LINEの画面に戻ります'}}
 else(async()=>{const y=$('yes'),busy=t=>{y.disabled=!!t;y.textContent=t||'見張り役を引き受ける'},show=()=>{$('s1').hidden=true;$('s2').hidden=false;$('s2').classList.add('on')};busy('準備しています…');
