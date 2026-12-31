@@ -44,7 +44,7 @@ h1{margin:0;font-weight:900;font-size:min(9.4vw,42px);line-height:1.3;letter-spa
 <p class="mon"><span><b>1か月間</b><br>掲載され続けます。</span></p>
 <button class="big" id="ok">自分の顔です。公開に同意する</button><button class="sub2" id="re">撮り直す</button></section>
 <section class="v" id="s3" hidden><h1>この顔、<br><b>預かりました。</b></h1><div class="safe"><div class="bx"><img id="im2" alt=""><i></i></div><p class="sub" style="font-size:17px">サボらなければ、公開されません。</p></div><button class="big" id="nx">次へ進む</button></section></main><b class="stmp" aria-hidden="true">覚悟</b><div class="fl"></div>
-<script>{const $=i=>document.getElementById(i),vd=$('vd'),B=document.body;let st=null;
+<script src="flow.js"></script><script>{const $=i=>document.getElementById(i),vd=$('vd'),B=document.body;let st=null;
 const stop=()=>{st&&st.getTracks().forEach(t=>t.stop());st=null;vd.hidden=true;B.classList.remove('live');$('op').textContent='カメラを開く'},show=n=>['s1','s2','s3'].forEach(i=>{const e=$(i);e.hidden=i!==n;e.classList.toggle('on',i===n)}),say=t=>$('hi').textContent=t;
 const use=(src,w,h)=>{const c=document.createElement('canvas'),m=Math.min(w,h);c.width=c.height=640;c.getContext('2d').drawImage(src,(w-m)/2,(h-m)/2,m,m,0,0,640,640);$('im').src=$('im2').src=c.toDataURL('image/jpeg',.88);stop();B.classList.remove('shot');void B.offsetWidth;B.classList.add('shot');navigator.vibrate&&navigator.vibrate(30);show('s2');scrollTo(0,0)};
 const open=async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('fi').click();return}
@@ -52,5 +52,5 @@ $('op').disabled=true;say('カメラを準備しています…');try{st=await n
 catch(e){stop();say(e.name==='NotAllowedError'?'カメラが許可されていません。ブラウザの設定でカメラを許可してから、もう一度押してください。':e.name==='NotFoundError'?'カメラが見つかりません。スマホで開いてください。':'カメラを開けませんでした。ほかのアプリで使っていないか確かめてください。')}$('op').disabled=false};
 $('op').onclick=()=>st?use(vd,vd.videoWidth,vd.videoHeight):open();
 $('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{use(i,i.naturalWidth,i.naturalHeight);URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f);e.target.value=''};
-$('re').onclick=()=>{show('s1');open()};$('ok').onclick=()=>{B.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>show('s3'),820)};$('nx').onclick=()=>{$('nx').textContent='次の罰は、これから作ります'};
+$('re').onclick=()=>{show('s1');open()};$('ok').onclick=()=>{B.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>show('s3'),820)};$('nx').onclick=()=>{oni.next(3,'2週連続の未達成で、1か月間掲載')||($('nx').textContent='続きは、目標の画面から通しで試せます')};
 document.addEventListener('visibilitychange',()=>document.hidden&&stop());addEventListener('pagehide',stop)}</script></body></html>

@@ -98,8 +98,9 @@ body[data-s="2"] .s2 li{animation:drop .34s calc(var(--i)*.09s + .1s) cubic-bezi
   <path pathLength="1" style="--d:.95s;--t:.2s;fill:var(--red)" d="M256 142c44-3 88-3 132 0 4 116 4 236 0 352-44 3-88 3-132 0-4-116-4-236 0-352Z"/><text style="--d:1.1s;fill:var(--wh,#fff)" x="322" y="250" font-size="112" text-anchor="middle">ご</text><text style="--d:1.16s;fill:var(--wh,#fff)" x="322" y="362" font-size="112" text-anchor="middle">両</text><text style="--d:1.22s;fill:var(--wh,#fff)" x="322" y="474" font-size="112" text-anchor="middle">親</text>
   <text style="--d:1.26s" x="433" y="478" font-size="62" text-anchor="middle">様</text></g>
   <path pathLength="1" style="--d:1.35s;--t:.15s" d="M28 190c34 4 62 8 92 14"/><path pathLength="1" style="--d:1.42s;--t:.15s" d="M-8 286c42 2 78 5 116 10"/><path pathLength="1" style="--d:1.49s;--t:.15s" d="M22 384c26 1 50 3 74 6"/>
- </g></svg></div><p class="when">3週連続でサボったら</p><h2>実家に手紙が届く。</h2><p class="tx">サボった記録を手紙にして、実家に送ります。</p><b class="st" aria-hidden="true"><span>覚悟</span></b></article><b class="hint n">いらない</b><b class="hint y">この罰にする</b></div><div class="act"><button class="n" id="no">いらない</button><button class="y" id="yes">この罰にする</button></div></section>
+ </g></svg></div><p class="when">2週連続でサボったら</p><h2>実家に手紙が届く。</h2><p class="tx">サボった記録を手紙にして、実家に送ります。</p><b class="st" aria-hidden="true"><span>覚悟</span></b></article><b class="hint n">いらない</b><b class="hint y">この罰にする</b></div><div class="act"><button class="n" id="no">いらない</button><button class="y" id="yes">この罰にする</button></div></section>
 <section class="scr s2" aria-live="polite"><div class="w"><h1 id="sum"></h1><p id="msg" style="margin:0;font-weight:700;word-break:auto-phrase"></p><ol id="list"></ol><button class="big" id="next">この内容で進む</button><button class="re" id="redo">選び直す</button></div></section>
+<script src="flow.js"></script>
 <script>{
 const $=q=>document.querySelector(q),C=[...document.querySelectorAll('.card')],S=[...document.querySelectorAll('.top button')],b=document.body,ans=Array(C.length).fill(null);
 let i=0,busy=false,editing=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(r=>setTimeout(r,calm?20:t));
@@ -116,6 +117,6 @@ D.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;C[i].st
 const up=e=>{if(x0===null)return;x0=null;if(e.type==='pointerup'&&Math.abs(dx)>90)return pick(dx>0);C[i].classList.add('go');C[i].style.transform='';hint(0)};D.addEventListener('pointerup',up);D.addEventListener('pointercancel',up);
 $('#start').onclick=()=>{b.dataset.s=1;draw()};$('#yes').onclick=()=>pick(true);$('#no').onclick=()=>pick(false);
 S.forEach((s,k)=>s.onclick=()=>{if(busy||ans[k]===null)return;i=k;draw()});
-$('#redo').onclick=()=>{ans.fill(null);i=0;b.dataset.s=1;draw()};$('#next').onclick=()=>{$('#next').textContent='ここから先は、これから作ります'};
+$('#redo').onclick=()=>{ans.fill(null);i=0;b.dataset.s=1;draw()};$('#next').onclick=()=>{oni.set({ans:[...ans]});oni.next()};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick(true);if(e.key==='ArrowLeft')pick(false)});
 }</script></body></html>

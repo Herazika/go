@@ -41,7 +41,7 @@ input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(
 <div class="box" id="bx" aria-hidden="true"></div><p class="any" id="an"></p><p class="oni" id="c"></p>
 <button class="big" id="ok">この目標にする</button></main>
 <section class="ask" id="ask" role="dialog" aria-modal="true" inert><div><h2>今週は、<br><b id="a"></b><br>勉強する。</h2><p id="ap"></p><button class="big" id="go">これでいく</button><button class="back" id="bk">やっぱり変える</button><b class="st" aria-hidden="true">約束</b></div></section>
-<script>{
+<script src="flow.js"></script><script>{
 const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),t=Q.get('d')?new Date(Q.get('d')+'T12:00'):new Date();
 const wd=(t.getDay()+6)%7,left=7-wd,now=Math.max(1,+Q.get('now')||1),min=now>1?now+1:1,max=Math.max(min+10,left*12),sun=new Date(t);sun.setDate(t.getDate()+left-1);
 const f=x=>x.getMonth()+1+'/'+x.getDate()+'（'+'日月火水木金土'[x.getDay()]+'）',T=m=>{m=Math.round(m);const h=Math.floor(m/60),k=m%60;return[h,k]},S=m=>{const[h,k]=T(m);return(h?h+'時間':'')+(k||!h?k+'分':'')},B=m=>{const[h,k]=T(m);return(h?'<b>'+h+'</b>時間':'')+(k||!h?'<b'+(h?' class="m"':'')+'>'+k+'</b>分':'')};
@@ -54,6 +54,6 @@ const m=v*25/left;$('c').textContent=m<30?'まずは、ここから。':m<75?'�
 r.oninput=()=>set(+r.value);$('dn').onclick=()=>set(v-1);$('up').onclick=()=>set(v+1);
 const open=o=>{$('ask').classList.toggle('on',o);$('ask').inert=!o;document.querySelector('main').inert=o};
 $('ok').onclick=()=>{$('a').textContent=S(v*25);$('ap').textContent='今週の目標は、あとから増やせますが、減らせません。';open(true);$('go').focus({preventScroll:true})};$('bk').onclick=()=>open(false);
-$('go').onclick=()=>{$('go').disabled=true;$('ask').classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>{location.href=Q.get('next')||'index.html'},1100)};
+$('go').onclick=()=>{oni.set({goal:S(v*25),done:{},ans:null});$('go').disabled=true;$('ask').classList.add('hit');navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>{location.href=Q.get('next')||'index.html'},1100)};
 set(v,true);addEventListener('resize',()=>set(v,true));
 }</script></body></html>
